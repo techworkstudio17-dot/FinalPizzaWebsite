@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Plaza - Checkout</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+    
+    <!-- Navigation -->
+    <nav class="bg-gray-900 border-b border-gray-800 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2">
+                    <i class="fas fa-pizza-slice text-orange-500 text-2xl"></i>
+                    <span class="text-xl font-bold">Pizza Plaza</span>
+                </a>
+                <a href="index.html" class="text-gray-400 hover:text-white transition flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Menu</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold mb-8 flex items-center gap-3">
+            <i class="fas fa-shopping-bag text-orange-500"></i>
+            Checkout
+        </h1>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Left Column - Forms -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Delivery Address -->
+                <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-orange-500"></i>
+                        Delivery Address
+                    </h2>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-gray-400 text-sm mb-2">Full Name</label>
+                            <input type="text" id="deliveryName" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="John Doe">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-gray-400 text-sm mb-2">Street Address</label>
+                            <input type="text" id="streetAddress" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="123 Main Street, Apt 4B">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">City</label>
+                            <input type="text" id="city" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="New York">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">ZIP Code</label>
+                            <input type="text" id="zipCode" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="10001">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-gray-400 text-sm mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="+91 9876543210">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-gray-400 text-sm mb-2">Delivery Instructions (Optional)</label>
+                            <textarea id="instructions" rows="2" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 resize-none" placeholder="Ring doorbell, leave at door, etc."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Time -->
+                <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-clock text-orange-500"></i>
+                        Delivery Time
+                    </h2>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <label class="delivery-option bg-gray-800 border-2 border-orange-500 rounded-xl p-4 cursor-pointer flex items-center gap-3">
+                            <input type="radio" name="deliveryTime" value="asap" checked class="text-orange-500">
+                            <div>
+                                <div class="font-medium">ASAP</div>
+                                <div class="text-sm text-gray-400">25-35 minutes</div>
+                            </div>
+                        </label>
+                        <label class="delivery-option bg-gray-800 border-2 border-gray-700 rounded-xl p-4 cursor-pointer flex items-center gap-3 hover:border-gray-600">
+                            <input type="radio" name="deliveryTime" value="scheduled" class="text-orange-500">
+                            <div>
+                                <div class="font-medium">Schedule</div>
+                                <div class="text-sm text-gray-400">Choose a time</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="scheduleTime" class="hidden mt-4">
+                        <input type="datetime-local" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500">
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-credit-card text-orange-500"></i>
+                        Payment Method
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="payment-option bg-gray-800 border-2 border-orange-500 rounded-xl p-4 cursor-pointer flex items-center gap-3">
+                            <input type="radio" name="payment" value="card" checked class="text-orange-500">
+                            <i class="fas fa-credit-card text-xl text-gray-400"></i>
+                            <span class="font-medium">Credit/Debit Card</span>
+                        </label>
+                        <label class="payment-option bg-gray-800 border-2 border-gray-700 rounded-xl p-4 cursor-pointer flex items-center gap-3 hover:border-gray-600">
+                            <input type="radio" name="payment" value="upi" class="text-orange-500">
+                            <i class="fas fa-mobile-alt text-xl text-gray-400"></i>
+                            <span class="font-medium">UPI</span>
+                        </label>
+                        <label class="payment-option bg-gray-800 border-2 border-gray-700 rounded-xl p-4 cursor-pointer flex items-center gap-3 hover:border-gray-600">
+                            <input type="radio" name="payment" value="cod" class="text-orange-500">
+                            <i class="fas fa-money-bill-wave text-xl text-gray-400"></i>
+                            <span class="font-medium">Cash on Delivery</span>
+                        </label>
+                    </div>
+
+                    <!-- Card Details (shown when card is selected) -->
+                    <div id="cardDetails" class="mt-4 space-y-4">
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Card Number</label>
+                            <input type="text" id="cardNumber" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-400 text-sm mb-2">Expiry Date</label>
+                                <input type="text" id="expiry" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 text-sm mb-2">CVV</label>
+                                <input type="text" id="cvv" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800 sticky top-4">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fas fa-receipt text-orange-500"></i>
+                        Order Summary
+                    </h2>
+
+                    <!-- Order Items -->
+                    <div id="orderItems" class="space-y-4 max-h-64 overflow-y-auto mb-4">
+                        <!-- Items will be loaded here -->
+                    </div>
+
+                    <!-- Empty Order -->
+                    <div id="emptyOrder" class="hidden text-center py-8">
+                        <i class="fas fa-shopping-cart text-4xl text-gray-700 mb-3"></i>
+                        <p class="text-gray-400">Your cart is empty</p>
+                        <a href="index.html#menu" class="order-btn inline-block mt-4 px-6 py-2 rounded-full text-sm">Browse Menu</a>
+                    </div>
+
+                    <div class="border-t border-gray-700 pt-4 space-y-2">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Subtotal</span>
+                            <span id="orderSubtotal">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Delivery Fee</span>
+                            <span id="orderDelivery">₹40.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Tax (10%)</span>
+                            <span id="orderTax">₹0.00</span>
+                        </div>
+                        <div id="discountRow" class="hidden flex justify-between text-green-500">
+                            <span>Discount</span>
+                            <span id="orderDiscount">-₹0.00</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold pt-2 border-t border-gray-700">
+                            <span>Total</span>
+                            <span id="orderTotal" class="text-orange-500">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div class="flex gap-2 mt-4">
+                        <input type="text" id="promoCode" placeholder="Promo code" class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500">
+                        <button onclick="applyPromo()" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg transition">Apply</button>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <button onclick="placeOrder()" id="placeOrderBtn" class="w-full order-btn py-4 rounded-xl font-bold text-lg mt-6 flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform">
+                        <i class="fas fa-check-circle"></i>
+                        Place Order
+                    </button>
+
+                    <p class="text-center text-gray-500 text-xs mt-4">
+                        <i class="fas fa-lock mr-1"></i>
+                        Your payment information is secure
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-gray-900 rounded-2xl p-8 max-w-md mx-4 text-center border border-gray-700 shadow-2xl">
+            <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-green-500 text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Order Placed!</h3>
+            <p class="text-gray-400 mb-4">Your delicious pizza is being prepared.</p>
+            <div class="bg-gray-800 rounded-xl p-4 mb-6">
+                <p class="text-sm text-gray-400">Order ID</p>
+                <p id="orderId" class="text-xl font-bold text-orange-500">#PZ123456</p>
+            </div>
+            <p class="text-gray-400 mb-6">Estimated delivery: <span class="text-white font-medium">25-35 minutes</span></p>
+            <a href="index.html" class="order-btn inline-block px-8 py-3 rounded-xl font-medium">
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Success!</span>
+    </div>
+
+    <script src="order.js"></script>
+</body>
+</html>
